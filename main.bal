@@ -14,14 +14,14 @@ service /repo\-lens\-agent on chatAgentListener {
 listener http:Listener gchatListener = check http:getDefaultListener();
 
 service /repo\-lens\-agent/gchat on gchatListener {
-    resource function post .(@http:Payload json event) returns json {
-        log:printInfo("Received Google Chat event");
+    resource function post .(@http:Payload json event) returns http:Ok {
         boolean isAddon = event.chat is map<json>;
+        log:printInfo("Received Google Chat event", isAddon = isAddon, payload = event.toJsonString());
         json|error msg = isAddon ? event.chat.messagePayload.message : event.message;
         json|error space = isAddon ? event.chat.messagePayload.space : event.space;
 
         if msg is error {
-            return {};
+            return {body: {}};
         }
 
         json|error argText = msg.argumentText;
@@ -49,15 +49,17 @@ service /repo\-lens\-agent/gchat on gchatListener {
 
         if isAddon {
             return {
-                hostAppDataAction: {
-                    chatDataAction: {
-                        createMessageAction: {
-                            message: {text: replyText}
+                body: {
+                    hostAppDataAction: {
+                        chatDataAction: {
+                            createMessageAction: {
+                                message: {text: replyText}
+                            }
                         }
                     }
                 }
             };
         }
-        return {text: replyText};
+        return {body: {text: replyText}};
     }
 }
