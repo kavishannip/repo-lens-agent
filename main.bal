@@ -12,9 +12,9 @@ service /repo\-lens\-agent on chatAgentListener {
     }
 }
 
-listener telegram:Listener telegramListener = new (8090, accessToken = string `${TG_KEY}`, callbackUrl = string `${CALLBACK_URL}`, serviceUrl = "https://api.telegram.org");
+listener telegram:Listener telegramListener = new (check http:getDefaultListener(), accessToken = string `${TG_KEY}`, callbackUrl = string `${CALLBACK_URL}`, serviceUrl = "https://api.telegram.org");
 
-service telegram:TelegramService on telegramListener {
+service telegram:TelegramService /repo\-lens\-agent/teligram on telegramListener {
     final telegram:Client telegramClient;
 
     function init() returns error? {
