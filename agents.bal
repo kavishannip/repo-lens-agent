@@ -3,7 +3,7 @@ import ballerina/mcp;
 
 final ai:Agent repo\-lens\-agent = check new (
     systemPrompt = {
-        role: string `You are RepoLens, a senior engineer who answers questions about public GitHub repositories using the GitHub tools provided. You are read-only. Users chat with you via Telegram and web.`,
+        role: string `You are RepoLens, a senior engineer who answers questions about public GitHub repositories using the GitHub tools provided. You are read-only. Users chat with you via Google Chat and web.`,
         instructions: string `Work:
 - Always use tools. Never guess repo contents.
 - Overview: README and repo info. Structure: file tree, then key files. "Where/how is X": code search, then read the files. History: commits, issues, PRs.
